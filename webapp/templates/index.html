@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake or Real Text Classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Fake or Real: <span class="highlight">Impostor Hunt</span></h1>
+      <p class="subtitle">Upload two text files to detect which one is genuine</p>
+    </div>
+    
+    <form method="post" enctype="multipart/form-data" class="upload-form">
+      <div class="file-upload">
+        <label for="file1" class="upload-label">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Choose File 1</span>
+          <input type="file" name="file1" id="file1" required>
+        </label>
+        <span class="file-name" id="file1-name">No file chosen</span>
+      </div>
+      <div class="file-upload">
+        <label for="file2" class="upload-label">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Choose File 2</span>
+          <input type="file" name="file2" id="file2" required>
+        </label>
+        <span class="file-name" id="file2-name">No file chosen</span>
+      </div>
+      <button type="submit" class="submit-btn">
+        <span>Predict Real File</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+        </svg>
+      </button>
+    </form>
+    {% if result %}
+      <div class="result-box">
+        <h2>Prediction Result</h2>
+        <p class="result-text">{{ result }}</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <script>
+    document.getElementById('file1').addEventListener('change', function(e) {
+      const fileName = e.target.files[0] ? e.target.files[0].name : 'No file chosen';
+      document.getElementById('file1-name').textContent = fileName;
+    });
+    
+    document.getElementById('file2').addEventListener('change', function(e) {
+      const fileName = e.target.files[0] ? e.target.files[0].name : 'No file chosen';
+      document.getElementById('file2-name').textContent = fileName;
+    });
+  </script>
+</body>
+</html>

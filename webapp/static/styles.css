@@ -1,0 +1,173 @@
+:root {
+  --primary: #4361ee;
+  --primary-light: #4895ef;
+  --secondary: #3f37c9;
+  --dark: #1e1e24;
+  --light: #f8f9fa;
+  --success: #4cc9f0;
+  --danger: #f72585;
+  --warning: #f8961e;
+  --border-radius: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  padding: 40px 20px;
+  color: var(--dark);
+}
+
+.container {
+  background: white;
+  padding: 40px;
+  max-width: 600px;
+  margin: 0 auto;
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--dark);
+}
+
+.highlight {
+  color: var(--primary);
+}
+
+.subtitle {
+  color: #666;
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.file-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upload-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  background-color: var(--light);
+  border: 2px dashed #ccc;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.upload-label:hover {
+  border-color: var(--primary-light);
+  background-color: rgba(72, 149, 239, 0.1);
+}
+
+.upload-label svg {
+  color: var(--primary);
+}
+
+.upload-label span {
+  font-weight: 500;
+  color: var(--dark);
+}
+
+.file-name {
+  font-size: 0.9rem;
+  color: #666;
+  text-align: center;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  background-color: var(--secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(63, 55, 201, 0.3);
+}
+
+.submit-btn svg {
+  color: white;
+}
+
+.result-box {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: rgba(67, 97, 238, 0.1);
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--primary);
+  animation: fadeIn 0.5s ease;
+}
+
+.result-box h2 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.result-text {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 30px 20px;
+  }
+  
+  .header h1 {
+    font-size: 1.8rem;
+  }
+}
